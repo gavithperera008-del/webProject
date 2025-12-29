@@ -1,0 +1,109 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Portfolio Website</title>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Gavith</a>
+
+        <nav>
+            <a href="#" class="active"> Home</a>
+            <a href="#">Skills</a>
+            <a href="#">Education</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+     <section class="home">
+        <div class="home-img">
+            <img src="C:\Users\Gavith\Downloads\OIP.webp" alt="">
+        </div>
+        <div class="home-content">
+            <h1>Hi, It's <span>Gavith</span></h1>
+            <h3 class="typing-text">I'm a <span></span></h3>
+            <p>first-year Computer Science student with a strong interest in programming and web development. I have hands-on experience with HTML, CSS, and C++, and I enjoy learning how to build simple, efficient, and user-friendly applications. I’m continuously improving my skills and exploring new technologies to grow as a developer.</p>
+        <section class="skills">
+            <h1><span>skills</span></h1>
+           <div class="skills-content">
+             <p>Video editing skills with hands-on experience in editing, transitions, effects, and basic color correction.</p>
+        <section class="Education">
+            <h1><span>Education</span></h1>
+           <div class="Education-content">
+             <p>I successfully completed my O-Level examinations at Vision International School, subsequently transitioning to St. Sylvester’s College to pursue my advanced secondary education (A-Levels)..</p>
+        <section class="contact">
+            <h1><span>Contact</span></h1>
+           <div class="Contact-content">
+            <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required="">
+            <input type="email" id="email" placeholder="Your Email" required="">
+            <textarea id="message" rows="5" placeholder="Your Message" required=""></textarea>
+            <button type="submit">Send Message</button>
+        </form>  
+             <div class="social-icons">  
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>            
+       </div>
+    </section>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animate skill progress bars on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progress = entry.target.querySelector('.progress');
+                    const width = progress.getAttribute('data-width');
+                    progress.style.width = width + '%';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Contact form validation and submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                if (validateEmail(email)) {
+                    alert('Thank you for your message! I\'ll get back to you soon.');
+                    this.reset();
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+    </script>
+
+</div></section></div></section></div></section></body></html>
